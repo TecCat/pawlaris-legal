@@ -149,14 +149,16 @@ Apart from the above, and where required by law or needed to protect the safety 
 - Encrypted database backups: kept for 30 days, so data deleted from the live database is gone from backups within 30 days.
 - On-device data: kept on your device until you delete the App.
 
-All traffic between the App and our server is encrypted with HTTPS. Database tables can be accessed only by our server.
+The automatic deletions above run as our server handles requests. If the service sees very little use, some records may be kept a little longer than stated, until the next clean-up runs.
+
+All traffic between the App and our server is encrypted with HTTPS. The database can be accessed only by our server and our encrypted backup process; the App cannot connect to it directly.
 
 ## 5. Your choices and rights
 
-- **Camera and photo access** can be turned off at any time in iOS Settings. You can still view existing records, but cannot scan new labels.
+- **Camera access** can be turned off at any time in iOS Settings. You then cannot take photos in the App, but you can still pick a photo from your library, search manually and view existing records. Picking a photo uses Apple's system photo picker, so the App receives only the photo you choose and never has access to your whole library.
 - **Health conditions are optional.**
 - **Subscriptions** can be managed or cancelled at any time in iOS Settings → your name → Subscriptions.
-- **Deleting data**: deleting the App removes all on-device data, but not the server records tied to your app identifier (free-analysis count and PawPoints). Otherwise, reinstalling would reset them. PawPoints cannot currently be switched off in the App. If you want us to delete the free-analysis count or PawPoints records, contact us.
+- **Deleting data**: deleting the App removes all on-device data, but not the server records tied to your app identifier (free-analysis count and PawPoints). Otherwise, reinstalling would reset them. PawPoints cannot currently be switched off in the App. There is not yet an in-app way to delete these records. Contact us and we will tell you what options are available (see "How we handle requests" below).
 - **Your rights**: depending on where you live (for example under the EU or UK GDPR, Taiwan's Personal Data Protection Act or the California CCPA), you may have the right to access, correct, delete or receive a copy of your data, to restrict its processing, and to object to processing based on legitimate interests. In the EEA and UK you can also complain to your local data protection authority.
 - **How we handle requests**: we hold no name or email, so we can act on a request only if we can find the records tied to your app identifier. Contact us and we will explain how. If we cannot identify your records, we will tell you (GDPR Art. 11).
 
