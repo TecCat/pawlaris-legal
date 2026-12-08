@@ -92,7 +92,7 @@ If you subscribe, the App sends Apple-signed subscription transaction informatio
 
 ### 1.8 Data stored on your device
 
-Pet profiles (including names), scan history, a copy of your PawPoints, a cached subscription status and app settings are stored on your device (Apple SwiftData / UserDefaults). We cannot access them. Deleting the App deletes this data.
+Pet profiles (including names), scan history, a copy of your PawPoints, a cached subscription status and app settings are stored on your device (Apple SwiftData / UserDefaults). We cannot access them. Deleting the App deletes this data (except download and purchase records kept by Apple).
 
 ### 1.9 Server logs
 
