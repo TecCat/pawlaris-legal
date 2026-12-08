@@ -10,9 +10,9 @@ alt_zh: /zh/privacy/
 
 # Pawlaris Privacy Policy
 
-**Effective date: 2026-11-06**
+**Effective date: 2026-12-08**
 
-Pawlaris ("the App") is developed and operated by Sentira Labs ("we", "us"). This policy explains what data we process when you use the App, why, who helps us process it, and how you can control it.
+Pawlaris ("the App") is developed and operated by Sentira Labs ("we", "us"). This policy explains what data we process when you use the App, why, on what legal basis, who helps us process it, and how you can control it.
 
 ## Summary
 
@@ -20,7 +20,7 @@ Pawlaris ("the App") is developed and operated by Sentira Labs ("we", "us"). Thi
 - **No advertising or analytics trackers.** We do not track you across apps or websites.
 - **Label photos are used only for that scan and are not stored.**
 - **Your pet profiles and scan history stay on your device** and are not synced to the cloud.
-- To count free analyses and the daily scan limit, our server stores **an App Store–issued identifier for the App and usage counts**. It contains no name or email and is not linked to what you scan.
+- To count free analyses, keep the service available (daily scan limit) and run PawPoints, our server stores **an App Store–issued identifier for the App** together with usage counts and points. It contains no name or email. Under laws such as the EU GDPR it still counts as personal data, and we treat it that way.
 - **Subscriptions are handled by Apple.** We never receive your payment information.
 
 ## 1. Data we process
@@ -29,7 +29,7 @@ Pawlaris ("the App") is developed and operated by Sentira Labs ("we", "us"). Thi
 
 When you take or pick a photo of a pet food label, the App sends it to our server for text recognition (OCR) and turns the recognised text into nutrition and ingredient data.
 
-- Photos are processed for that request only. **We do not store photos** on our servers or in cloud storage.
+- Photos are processed for that request only. **We do not store photos** on our servers or in cloud storage. Our service providers process them only to return the result (see section 3).
 - Please photograph only the packaging. If a photo accidentally includes faces, documents or other personal information, that content is read during recognition but is not stored.
 - The App reads only the photo you choose; it does not browse your photo library.
 
@@ -48,33 +48,57 @@ This is used for that analysis, the suggestion text and health-related ingredien
 To improve scoring and build our product database, the server stores:
 
 - **Product data**: brand, product name, ingredients and nutrition values read from the label. This is information about the product, not about you.
-- **Anonymous scan records**: the product, pet species and life stage, scores, an optional price you entered, and a timestamp. These records **contain no account, device identifier or anything that identifies you**, and cannot be matched to the usage counts in 1.4.
+- **Anonymous scan records**: the product, pet species and life stage, scores, an optional price you entered, and a timestamp. These records **contain no account, device identifier or anything that identifies you**. They are stored separately from the records in 1.5 and 1.6, and we do not link them.
 
-### 1.4 Free analyses and daily scan limit
+### 1.4 Information the App reads from your device
 
-Each Apple ID gets 5 free full analyses and up to 20 photo scans per day. To count these, the App sends the Apple-signed app download record (AppTransaction) with its requests. After verifying Apple's signature, our server reads the **app identifier (appTransactionId)** from it and stores:
+The App reads the following from your iPhone and sends it to our server, only for the purposes listed:
+
+| Information | When | Used for |
+|---|---|---|
+| The photo you take or choose | When you scan a label | Text recognition (1.1) |
+| Apple-signed app download record (AppTransaction), which contains the app identifier | Attached to the App's requests to our server | Free-analysis count and daily scan limit (1.5); PawPoints (1.6) |
+| Apple-signed subscription transactions (only if you subscribe) | Attached to the App's requests; and when you redeem PawPoints | Confirming Pro status (1.7); checking eligibility when you redeem PawPoints (1.6) |
+
+The App does not read your advertising identifier, hardware identifiers, contacts, location or other apps' data. None of the information above is used for advertising or cross-app tracking.
+
+### 1.5 Free analyses and daily scan limit
+
+Each Apple ID gets 5 free full analyses and up to 20 photo scans per day. After verifying Apple's signature on the app download record, our server reads the **app identifier (appTransactionId)** from it and stores:
 
 - **The number of free analyses used**: only the identifier and a count, with no timestamps and no record of which products were scanned.
-- **Photo scan counts for today and yesterday**: older counts are deleted automatically, so no daily history builds up.
-- **Scan tokens**: issued when a photo scan succeeds and deleted once the analysis completes; unused tokens are cleared automatically after they expire, and their creation time is recorded only to the hour.
+- **Photo scan counts for today and yesterday**: every photo scan runs text recognition and AI processing on our servers. To keep the service available for everyone, and to stop automated or excessive use from overloading it, each Apple ID can make up to 20 photo scans per day. Only today's and yesterday's counts are kept. Older counts are deleted automatically, so no daily history builds up.
+- **Scan tokens**: issued when a photo scan succeeds and deleted once the analysis completes. Unused tokens are cleared automatically after they expire, and their creation time is recorded only to the hour.
 
-Apple generates this identifier for the App and your Apple ID. It is not your Apple ID itself, contains no name, email or payment information, and does not let us identify who you are. It is never used for advertising or cross-app tracking. Because it stays the same for your Apple ID, deleting and reinstalling the App or switching phones does not reset your free analyses.
+Apple generates this identifier for the App and your Apple ID. It is not your Apple ID itself, it contains no name, email or payment information, and we cannot tell from it who you are. Because it lets us recognise the same Apple ID across requests, it counts as personal data under the EU GDPR and similar laws, and we handle it accordingly. It is never used for advertising or cross-app tracking. Because it stays the same for your Apple ID, deleting and reinstalling the App or switching phones does not reset your free analyses.
 
-### 1.5 Subscriptions
+### 1.6 PawPoints
+
+PawPoints is the App's points programme. You earn points for photo scans and can redeem them for a Pawlaris Pro offer code. Points can never be bought. To make sure points are awarded correctly and limits are respected, our server stores the following under the identifier in 1.5:
+
+- **Points balance**, and whether the welcome or first-scan bonus has been awarded.
+- **A code for each product you earned points for with the camera**, so that each product earns points only once. The code is a hash of the normalised brand and product name, and the product name itself is not stored with your identifier. However, product names are in our product database, so the code could be matched back to a product. We therefore treat it as personal data and use it only to award points once per product.
+- **Time and amount of each award**, kept for 8 days (for the weekly limit), and **monthly point totals**, kept for the current month and the two months before it (for the monthly limit).
+- **Short-lived points tokens**, issued when a camera scan succeeds. They are deleted once used, or within about two hours if unused, and their creation time is recorded only to the hour.
+- **Redemptions**: the App Store offer code issued to you and when it was issued, kept to apply the once-every-12-months limit.
+
+When you redeem, the App sends your Apple-signed subscription transactions so that our server can confirm you have a paid subscription and work out which plan's offer code to issue. These transactions are verified for that request and **not stored**. The App also keeps a copy of your points on your device.
+
+### 1.7 Subscriptions
 
 Pawlaris Pro purchases, payments, renewals and refunds are handled entirely by Apple. **We never receive your payment information, name or email.**
 
 If you subscribe, the App sends Apple-signed subscription transaction information with its requests so our server can confirm the subscription is active and skip the free-analysis count. The server verifies it for that request only and **does not store it**. Your subscription status is determined by Apple StoreKit on your device.
 
-### 1.6 Data stored on your device
+### 1.8 Data stored on your device
 
-Pet profiles (including names), scan history, PawPoints, a cached subscription status and app settings are stored on your device (Apple SwiftData / UserDefaults). We cannot access them. Deleting the App deletes this data.
+Pet profiles (including names), scan history, a copy of your PawPoints, a cached subscription status and app settings are stored on your device (Apple SwiftData / UserDefaults). We cannot access them. Deleting the App deletes this data.
 
-### 1.7 Server logs
+### 1.9 Server logs
 
 Like most online services, our cloud host automatically records technical logs when it receives a request, which may include IP address, time and error details. We use them for operations, debugging and abuse prevention. They are deleted automatically under our cloud provider's default retention, and we do not use them to identify or track individuals.
 
-### 1.8 Data we do not collect
+### 1.10 Data we do not collect
 
 - Accounts, names, email addresses, phone numbers
 - Payment information (handled by Apple)
@@ -83,17 +107,20 @@ Like most online services, our cloud host automatically records technical logs w
 - Advertising identifier (IDFA); the App does not ask for tracking permission
 - Usage analytics or crash reports (the App uses no analytics or crash-reporting SDK)
 
-## 2. How we use data
+## 2. How we use data and our legal bases
 
-Only to:
+If you are in the European Economic Area or the United Kingdom, we rely on the following legal bases under the GDPR:
 
-1. recognise label text and calculate nutrition and fit scores;
-2. generate personalised feeding suggestions and health-related ingredient notes;
-3. count free analyses, confirm subscription status and enforce the daily scan limit;
-4. maintain the product and ingredient database and improve scoring;
-5. operate the server, fix errors and prevent abuse.
+| Purpose | Data | Legal basis |
+|---|---|---|
+| Recognising label text; calculating scores; writing suggestions and health-related ingredient notes | Label photo, pet information | Performance of a contract (Art. 6(1)(b)): providing the analysis you ask for |
+| Counting free analyses and confirming Pro status | App identifier, free-analysis count, subscription transactions | Performance of a contract (Art. 6(1)(b)) |
+| Daily photo scan limit | App identifier, today's and yesterday's scan counts | Legitimate interests (Art. 6(1)(f)): keeping the service available for all users and preventing overload and abuse |
+| PawPoints (awarding and redeeming points) | App identifier, PawPoints records (1.6), subscription transactions when you redeem | Performance of a contract (Art. 6(1)(b)): providing the points programme |
+| Maintaining the product and ingredient database and improving scoring | Product data, anonymous scan records | Legitimate interests (Art. 6(1)(f)): improving accuracy. These records do not identify you |
+| Operating the server, fixing errors and preventing abuse | Server logs, including IP address | Legitimate interests (Art. 6(1)(f)): security and reliability of the service |
 
-We **do not sell** your data and **do not use it for advertising**.
+We **do not sell** your data and **do not use it for advertising**. We do not make decisions about you based solely on automated processing that have legal or similarly significant effects. The scores describe pet food, not you.
 
 ## 3. Service providers
 
@@ -103,9 +130,9 @@ The following providers process data on our behalf, only on our instructions and
 |---|---|---|
 | Google Cloud (Cloud Run, Cloud Vision) | Hosting our server; photo text recognition | Photos, request content, server logs |
 | Anthropic (Claude API) | Structuring recognised text; reading the photo directly when OCR fails; writing suggestions | Photos or recognised text, pet information (including health conditions) |
-| Supabase | Database | Product data, anonymous scan records, app identifiers and usage counts |
+| Supabase | Database | Product data, anonymous scan records, app identifiers and usage counts, PawPoints records |
 
-These providers' servers may be located outside your country or region (for example in the United States or Asia), so data may be transferred across borders.
+Our server runs in Google Cloud's Taiwan region. These providers' servers may be located outside your country or region (for example in the United States or Asia), so data may be transferred across borders.
 
 Subscription purchases and payments are processed by Apple under its own privacy policy and do not pass through the providers above.
 
@@ -118,18 +145,21 @@ Apart from the above, and where required by law or needed to protect the safety 
 - Subscription transaction information: not stored; verified per request only.
 - App identifier and free-analysis count: kept while the service operates, so reinstalling does not reset the count.
 - Daily photo scan counts: kept for today and yesterday only, then deleted automatically.
+- PawPoints balance, product codes and redemption records: kept while the service operates. Award times are kept for 8 days, monthly totals for the current and previous two months, and unused points tokens for up to about two hours.
 - Product data and anonymous scan records: kept while the service operates. Because they contain no identifiers, we cannot locate or delete a particular user's records.
+- Encrypted database backups: kept for 30 days, so data deleted from the live database is gone from backups within 30 days.
 - On-device data: kept on your device until you delete the App.
 
-All traffic between the App and our server is encrypted with HTTPS.
+All traffic between the App and our server is encrypted with HTTPS. Database tables can be accessed only by our server.
 
 ## 5. Your choices and rights
 
 - **Camera and photo access** can be turned off at any time in iOS Settings. You can still view existing records, but cannot scan new labels.
 - **Health conditions are optional.**
 - **Subscriptions** can be managed or cancelled at any time in iOS Settings → your name → Subscriptions.
-- **Deleting data**: deleting the App removes all on-device data. The only server data related to you is the app identifier and usage counts, which contain no name, email or scan content.
-- Depending on where you live (for example Taiwan's Personal Data Protection Act, the EU GDPR or the California CCPA), you may have rights to access, correct or delete your data. Contact us at the address below with any request or question.
+- **Deleting data**: deleting the App removes all on-device data, but not the server records tied to your app identifier (free-analysis count and PawPoints). Otherwise, reinstalling would reset them. PawPoints cannot currently be switched off in the App. If you want us to delete the free-analysis count or PawPoints records, contact us.
+- **Your rights**: depending on where you live (for example under the EU or UK GDPR, Taiwan's Personal Data Protection Act or the California CCPA), you may have the right to access, correct, delete or receive a copy of your data, to restrict its processing, and to object to processing based on legitimate interests. In the EEA and UK you can also complain to your local data protection authority.
+- **How we handle requests**: we hold no name or email, so we can act on a request only if we can find the records tied to your app identifier. Contact us and we will explain how. If we cannot identify your records, we will tell you (GDPR Art. 11).
 
 ## 6. Children's privacy
 
