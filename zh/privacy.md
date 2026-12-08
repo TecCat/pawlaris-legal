@@ -93,7 +93,7 @@ Pawlaris Pro 的購買、付款、續訂與退款全部由 Apple 處理，**我�
 
 ### 1.8 存在您裝置上的資料
 
-寵物檔案（含名字）、掃描歷史、PawPoints 點數副本、訂閱狀態快取與 App 設定都存在您的裝置上（Apple SwiftData／UserDefaults），我們無法存取。刪除本 App 即會一併刪除這些資料。
+寵物檔案（含名字）、掃描歷史、PawPoints 點數副本、訂閱狀態快取與 App 設定都存在您的裝置上（Apple SwiftData／UserDefaults），我們無法存取。刪除本 App 即會一併刪除這些資料（Apple 保存的下載與購買紀錄除外）。
 
 ### 1.9 伺服器技術紀錄
 
