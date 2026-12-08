@@ -12,7 +12,7 @@ alt_zh: /zh/privacy/
 
 **Effective date: 2026-12-08**
 
-Pawlaris ("the App") is developed and operated by Sentira Labs ("we", "us"). This policy explains what data we process when you use the App, why, on what legal basis, who helps us process it, and how you can control it.
+Pawlaris ("the App") is developed and operated by Sentira Labs ("we", "us"), which is the data controller responsible for your data. Our contact details are in section 8. This policy explains what data we process when you use the App, why, on what legal basis, who helps us process it, and how you can control it.
 
 ## Summary
 
@@ -103,7 +103,6 @@ Like most online services, our cloud host automatically records technical logs w
 - Accounts, names, email addresses, phone numbers
 - Payment information (handled by Apple)
 - Precise or coarse location
-- Contacts, calendars, or health (HealthKit) data
 - Advertising identifier (IDFA); the App does not ask for tracking permission
 - Usage analytics or crash reports (the App uses no analytics or crash-reporting SDK)
 
@@ -172,6 +171,11 @@ If the App changes in ways that affect how data is handled (for example adding a
 ## 8. Contact
 
 Support<br>
+Sentira Labs<br>
+P.O. Box 36<br>
+Tamkang University / Tamsui<br>
+New Taipei City 251928<br>
+Taiwan<br>
 Email: [pawlaris@sentiralabs.app](mailto:pawlaris@sentiralabs.app)
 
 ---

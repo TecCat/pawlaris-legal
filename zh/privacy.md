@@ -13,7 +13,7 @@ lang: zh-Hant
 
 **生效日期：2026-12-08**
 
-Pawlaris（以下稱「本 App」）由 Sentira Labs（以下稱「我們」）開發與營運。本政策說明您使用本 App 時，我們會處理哪些資料、為什麼處理、依據什麼法律基礎、交給誰處理，以及您可以怎麼控制這些資料。
+Pawlaris（以下稱「本 App」）由 Sentira Labs（以下稱「我們」）開發與營運，我們是負責處理您資料的資料控制者，聯絡方式見第 8 節。本政策說明您使用本 App 時，我們會處理哪些資料、為什麼處理、依據什麼法律基礎、交給誰處理，以及您可以怎麼控制這些資料。
 
 ## 一句話摘要
 
@@ -104,7 +104,6 @@ Pawlaris Pro 的購買、付款、續訂與退款全部由 Apple 處理，**我�
 - 帳號、姓名、Email、電話號碼
 - 付款資訊（由 Apple 處理）
 - 精確或大略位置
-- 聯絡人、行事曆、健康（HealthKit）資料
 - 廣告識別碼（IDFA）；本 App 不要求「允許追蹤」權限
 - 使用行為分析或當機回報資料（本 App 未使用任何分析或當機回報 SDK）
 
@@ -173,6 +172,11 @@ App 與伺服器之間的傳輸皆使用 HTTPS 加密；資料庫只有我們的
 ## 8. 聯絡我們
 
 Support<br>
+Sentira Labs<br>
+P.O. Box 36<br>
+Tamkang University / Tamsui<br>
+New Taipei City 251928<br>
+Taiwan<br>
 Email：[pawlaris@sentiralabs.app](mailto:pawlaris@sentiralabs.app)
 
 
