@@ -103,7 +103,6 @@ Like most online services, our cloud host automatically records technical logs w
 - Accounts, names, email addresses, phone numbers
 - Payment information (handled by Apple)
 - Precise or coarse location
-- Contacts, calendars, or health (HealthKit) data
 - Advertising identifier (IDFA); the App does not ask for tracking permission
 - Usage analytics or crash reports (the App uses no analytics or crash-reporting SDK)
 
