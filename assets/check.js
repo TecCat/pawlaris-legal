@@ -66,11 +66,12 @@
       hitsTitle: "Allergen alert",
       hitLine: function (allergen, ingredient) { return "Contains " + allergen + ": found in “" + ingredient + "”"; },
       noHitsTitle: "None of your selected allergens were found",
-      noHitsBody: "This only covers the ingredients we recognised. It is not a full check: the score, nutrition and the other checks are only in the app.",
+      noHitsBody: "We only checked the ingredient list we have on file, which may be incomplete or differ from your bag, and only the ingredients we recognised. This is not a full check: always read the label on the package. The score, nutrition and the other checks are only in the app.",
       noAllergensNote: "You haven't picked any allergens, so only flagged ingredients were checked.",
       dangerTitle: "Ingredients to avoid",
       cautionTitle: "Ingredients to watch",
       unchecked: function (n) { return n === 1 ? "1 ingredient not checked (not in our ingredient database yet)." : n + " ingredients not checked (not in our ingredient database yet)."; },
+      partialNote: "Based on the ingredient list we have on file, which may be incomplete or differ from your bag. An allergen not listed here may still be in the food: always read the label on the package.",
       lockedNote: "The score and plain-language explanations are in the Pawlaris app.",
       backToList: "‹ Back to results",
       nothingCheckedTitle: "We couldn't check this product's ingredients",
@@ -95,11 +96,12 @@
       hitsTitle: "過敏原警示",
       hitLine: function (allergen, ingredient) { return "含有" + allergen + "：出現在「" + ingredient + "」"; },
       noHitsTitle: "沒有比對到你選的過敏原",
-      noHitsBody: "這只涵蓋我們認得的成分，不是完整檢查：分數、營養與其他檢查只在 App 裡提供。",
+      noHitsBody: "我們只比對了資料庫裡這款商品的成分清單，它可能不完整、或和你手上的包裝不同，而且只涵蓋我們認得的成分。這不是完整檢查，請務必再看一次包裝上的成分表。分數、營養與其他檢查只在 App 裡提供。",
       noAllergensNote: "你還沒選過敏原，這次只比對了需要注意的成分。",
       dangerTitle: "建議避免的成分",
       cautionTitle: "需要留意的成分",
       unchecked: function (n) { return n + " 個成分未檢查（還不在我們的成分資料庫裡）。"; },
+      partialNote: "以上依據資料庫裡這款商品的成分清單，它可能不完整、或和你手上的包裝不同。沒列在這裡的過敏原仍可能存在，請務必再看一次包裝上的成分表。",
       lockedNote: "分數與白話解釋請在 Pawlaris App 查看。",
       backToList: "‹ 回到搜尋結果",
       nothingCheckedTitle: "無法比對這個商品的成分",
@@ -493,6 +495,8 @@
     if (data.caution_ingredients.length) o.appendChild(flagList(T.cautionTitle, data.caution_ingredients, "caution"));
 
     if (unchecked > 0 && data.allergen_hits.length > 0) o.appendChild(el("p", "unchecked", T.unchecked(unchecked)));
+    // The no-hit card already carries this caveat; the hit state needs it too (other allergens may be missing from the list).
+    if (data.allergen_hits.length > 0) o.appendChild(el("p", "unchecked", T.partialNote));
     o.appendChild(el("p", "locked", T.lockedNote));
     o.appendChild(ctaClone());
   }
