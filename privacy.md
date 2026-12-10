@@ -10,13 +10,15 @@ alt_zh: /zh/privacy/
 
 # Pawlaris Privacy Policy
 
-**Effective date: 2026-12-08**
+**Effective date: 2026-12-10**
 
-Pawlaris ("the App") is developed and operated by Sentira Labs ("we", "us"), which is the data controller responsible for your data. Our contact details are in section 8. This policy explains what data we process when you use the App, why, on what legal basis, who helps us process it, and how you can control it.
+*Updated 2026-12-10: added the Android waitlist on our website (1.11).*
+
+Pawlaris ("the App") is developed and operated by Sentira Labs ("we", "us"), which is the data controller responsible for your data. Our contact details are in section 8. This policy explains what data we process when you use the App or join the Android waitlist on our website, why, on what legal basis, who helps us process it, and how you can control it.
 
 ## Summary
 
-- **No account required.** We do not collect your name, email, phone number or location.
+- **No account required.** The App does not collect your name, email, phone number or location. We collect an email address only if you choose to join our Android waitlist on our website (see 1.11).
 - **No advertising or analytics trackers.** We do not track you across apps or websites.
 - **Label photos are used only for that scan and are not stored.**
 - **Your pet profiles and scan history stay on your device** and are not synced to the cloud.
@@ -100,11 +102,24 @@ Like most online services, our cloud host automatically records technical logs w
 
 ### 1.10 Data we do not collect
 
-- Accounts, names, email addresses, phone numbers
+- Accounts, names, phone numbers; email addresses (except if you join the Android waitlist, see 1.11)
 - Payment information (handled by Apple)
 - Precise or coarse location
 - Advertising identifier (IDFA); the App does not ask for tracking permission
 - Usage analytics or crash reports (the App uses no analytics or crash-reporting SDK)
+
+### 1.11 Android waitlist (website)
+
+If you use our website and choose to join the Android waitlist, we collect:
+
+- your email address (required);
+- which phone you use (Android, iPhone or both);
+- optional survey answers: the kind of pet you have, whether the allergen check helped, and which features you want most;
+- technical details of how you reached the form, such as which page you came from and whether your check found an allergen. These are not linked to your identity beyond the waitlist entry.
+
+We use this information only to email you once when Pawlaris is available on Android, and to understand which features Android users need. We do not send advertising, we do not sell or share your email, and we do not link it to the App identifier described in 1.3–1.6.
+
+The form is hosted by Tally, which stores responses under its own privacy and data-protection terms (see section 3). The notification email is sent directly from pawlaris@sentiralabs.app. Joining the waitlist is optional and has no effect on using the website's allergen check.
 
 ## 2. How we use data and our legal bases
 
@@ -118,6 +133,7 @@ If you are in the European Economic Area or the United Kingdom, we rely on the f
 | PawPoints (awarding and redeeming points) | App identifier, PawPoints records (1.6), subscription transactions when you redeem | Performance of a contract (Art. 6(1)(b)): providing the points programme |
 | Maintaining the product and ingredient database and improving scoring | Product data, anonymous scan records | Legitimate interests (Art. 6(1)(f)): improving accuracy. These records do not identify you |
 | Operating the server, fixing errors and preventing abuse | Server logs, including IP address | Legitimate interests (Art. 6(1)(f)): security and reliability of the service |
+| Sending the Android launch notification; understanding Android users' needs | Email, phone type, optional survey answers, referral details (1.11) | Consent (Art. 6(1)(a)), given with the checkbox on the waitlist form; you can withdraw it at any time |
 
 We **do not sell** your data and **do not use it for advertising**. We do not make decisions about you based solely on automated processing that have legal or similarly significant effects. The scores describe pet food, not you.
 
@@ -130,6 +146,7 @@ The following providers process data on our behalf, only on our instructions and
 | Google Cloud (Cloud Run, Cloud Vision) | Hosting our server; photo text recognition | Photos, request content, server logs |
 | Anthropic (Claude API) | Structuring recognised text; reading the photo directly when OCR fails; writing suggestions | Photos or recognised text, pet information (including health conditions) |
 | Supabase | Database | Product data, anonymous scan records, app identifiers and usage counts, PawPoints records |
+| Tally | Hosting the Android waitlist form and storing responses | Email, waitlist answers (1.11) |
 
 Our server runs in Google Cloud's Taiwan region. These providers' servers may be located outside your country or region (for example in the United States or Asia), so data may be transferred across borders.
 
@@ -148,6 +165,7 @@ Apart from the above, and where required by law or needed to protect the safety 
 - Product data and anonymous scan records: kept while the service operates. Because they contain no identifiers, we cannot locate or delete a particular user's records.
 - Encrypted database backups: kept for 30 days, so data deleted from the live database is gone from backups within 30 days.
 - On-device data: kept on your device until you delete the App.
+- Android waitlist: kept until we send the Android launch notification, then deleted within 30 days. If we decide not to release an Android version, we delete the list within 30 days of that decision.
 
 The automatic deletions above run as our server handles requests. If the service sees very little use, some records may be kept a little longer than stated, until the next clean-up runs.
 
@@ -160,7 +178,8 @@ All traffic between the App and our server is encrypted with HTTPS. The database
 - **Subscriptions** can be managed or cancelled at any time in iOS Settings → your name → Subscriptions.
 - **Deleting data**: deleting the App removes all on-device data, but not the server records tied to your app identifier (free-analysis count and PawPoints). Otherwise, reinstalling would reset them. PawPoints cannot currently be switched off in the App, and there is currently no way to delete these server records (see "Requests we cannot identify" below).
 - **Your rights**: depending on where you live (for example under the EU or UK GDPR, Taiwan's Personal Data Protection Act or the California CCPA), you may have the right to access, correct, delete or receive a copy of your data, to restrict its processing, and to object to processing based on legitimate interests. In the EEA and UK you can also complain to your local data protection authority.
-- **Requests we cannot identify**: our server records are tied only to the app identifier. We hold no name, email or other detail that would let us match a message from you to those records, and the App does not currently show you the identifier. We are therefore unable to identify your records, so we cannot currently act on requests to access, copy or delete them (GDPR Art. 11). If we add a way to make such requests from within the App, we will update this policy. You can still contact us with any question about your privacy.
+- **Android waitlist**: you can leave the waitlist and have your entry deleted at any time by writing to pawlaris@sentiralabs.app from the address you signed up with. Unlike the App's server records, we can find and delete your waitlist entry, because it is tied to your email.
+- **Requests we cannot identify**: the App's server records are tied only to the app identifier. We hold no name, email or other detail that would let us match a message from you to those records (the waitlist in 1.11 is kept separately and never linked to them), and the App does not currently show you the identifier. We are therefore unable to identify your records, so we cannot currently act on requests to access, copy or delete them (GDPR Art. 11). If we add a way to make such requests from within the App, we will update this policy. You can still contact us with any question about your privacy.
 
 ## 6. Children's privacy
 
