@@ -18,8 +18,8 @@
   var WAITLIST_URL = "https://forms.gle/REPLACE_ME";
   // PLACEHOLDER: App Store Connect provider token (App Analytics → Campaigns → Generate a Campaign Link).
   // While it is empty, the plain App Store link (no campaign attribution) is used.
-  var APP_STORE_PT = "";
-  var APP_STORE_CT = "web-check";
+  var APP_STORE_PT = "128935554";
+  var APP_STORE_CT = "AndroidDiscovery";
   // ==========================================================================
 
   var API_BASE = "https://petnutri-api-20672257655.asia-east1.run.app/api/v1";
