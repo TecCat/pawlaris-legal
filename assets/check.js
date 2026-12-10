@@ -74,6 +74,7 @@
       partialNote: "Based on the ingredient list we have on file, which may be incomplete or differ from your bag. An allergen not listed here may still be in the food: always read the label on the package.",
       lockedNote: "The score and plain-language explanations are in the Pawlaris app.",
       backToList: "‹ Back to results",
+      source: function (d) { return "Ingredient data from a label scanned in the Pawlaris app" + (d ? " (updated " + d + ")." : "."); },
       nothingCheckedTitle: "We couldn't check this product's ingredients",
       nothingCheckedBody: "None of its ingredients are in our ingredient database yet, so nothing was checked. Scan the label in the Pawlaris app for a full analysis.",
       waitlistFallback: "Email pawlaris@sentiralabs.app and we'll tell you when it launches."
@@ -104,6 +105,7 @@
       partialNote: "以上依據資料庫裡這款商品的成分清單，它可能不完整、或和你手上的包裝不同。沒列在這裡的過敏原仍可能存在，請務必再看一次包裝上的成分表。",
       lockedNote: "分數與白話解釋請在 Pawlaris App 查看。",
       backToList: "‹ 回到搜尋結果",
+      source: function (d) { return "成分資料來自 Pawlaris App 用戶掃描的成分表" + (d ? "（" + d + " 更新）。" : "。"); },
       nothingCheckedTitle: "無法比對這個商品的成分",
       nothingCheckedBody: "它的成分都還不在我們的成分資料庫裡，這次沒有比對任何成分。完整分析請用 Pawlaris App 掃描成分表。",
       waitlistFallback: "想在上市時收到通知，請來信 pawlaris@sentiralabs.app。"
@@ -449,9 +451,15 @@
     return box;
   }
 
+  function scanDate(p) {
+    var m = /^(\d{4}-\d{2}-\d{2})/.exec(typeof p.updated_at === "string" ? p.updated_at : "");
+    return m ? m[1] : "";
+  }
+
   function showResult(p, data, dropped, sentCount) {
     var o = out(); clear(o);
     o.appendChild(productHeader(p));
+    o.appendChild(el("p", "source", T.source(scanDate(p))));
     o.appendChild(el("p", "checked-for", T.checkedFor(state.pet_type)));
     var unchecked = data.unrecognized_ingredients.length + dropped;
     var nothingFlagged = !data.allergen_hits.length && !data.danger_ingredients.length && !data.caution_ingredients.length;
@@ -529,7 +537,7 @@
     var product = {
       id: "mock-1", name: lang === "zh" ? "示範雞肉配方貓糧" : "Sample Chicken Recipe Cat Food", brand: "Sample Brand",
       barcode: null, pet_type: "cat", feeding_type: "dry", weight_g: null, life_stage: "adult",
-      guaranteed_analysis: null, created_at: "", updated_at: "",
+      guaranteed_analysis: null, created_at: "", updated_at: "2026-12-07T04:51:51.275434+00:00",
       ingredients: ["chicken meal", "brown rice", "chicken fat", "onion powder", "BHA", "xylo-oligo mystery extract", "dried kelp"]
     };
     var second = JSON.parse(JSON.stringify(product));
@@ -582,6 +590,9 @@
     for (var i = 0; i < pets.length; i++) pets[i].addEventListener("click", onPetClick);
     $("search-form").addEventListener("submit", onSearch);
     $("search-btn").disabled = false;
+    // Bottom CTA: same block as the inline one (scan demo + platform CTA).
+    var bottom = $("cta-bottom");
+    if (bottom) bottom.appendChild(ctaClone());
     // Hide the bottom CTA while the result area already shows one.
     var sync = function () { document.body.classList.toggle("inline-cta", !!out().querySelector(".cta")); };
     if (typeof MutationObserver === "function") new MutationObserver(sync).observe(out(), { childList: true });
