@@ -114,8 +114,7 @@ If you use our website and choose to join the Android waitlist, we collect:
 
 - your email address (required);
 - which phone you use (Android, iPhone or both);
-- optional survey answers: the kind of pet you have, whether the allergen check helped, and which features you want most;
-- technical details of how you reached the form, such as which page you came from and whether your check found an allergen. These are not linked to your identity beyond the waitlist entry.
+- optional survey answers: the kind of pet you have, whether the allergen check helped, and which features you want most.
 
 We use this information only to email you once when Pawlaris is available on Android, and to understand which features Android users need. We do not send advertising, we do not sell or share your email, and we do not link it to the App identifier described in 1.3–1.6.
 
@@ -143,7 +142,7 @@ If you are in the European Economic Area or the United Kingdom, we rely on the f
 | Maintaining the product and ingredient database and improving scoring | Product data, anonymous scan records | Legitimate interests (Art. 6(1)(f)): improving accuracy. These records do not identify you |
 | Website allergen check (1.12) | Search text, pet type, product ingredient list, selected allergens | Legitimate interests (Art. 6(1)(f)): providing the check you ask for, without an account |
 | Operating the server, fixing errors and preventing abuse | Server logs, including IP address | Legitimate interests (Art. 6(1)(f)): security and reliability of the service |
-| Sending the Android launch notification; understanding Android users' needs | Email, phone type, optional survey answers, referral details (1.11) | Consent (Art. 6(1)(a)), given with the checkbox on the waitlist form; you can withdraw it at any time |
+| Sending the Android launch notification; understanding Android users' needs | Email, phone type, optional survey answers (1.11) | Consent (Art. 6(1)(a)), given with the checkbox on the waitlist form; you can withdraw it at any time |
 
 We **do not sell** your data and **do not use it for advertising**. We do not make decisions about you based solely on automated processing that have legal or similarly significant effects. The scores describe pet food, not you.
 
