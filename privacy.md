@@ -12,9 +12,9 @@ alt_zh: /zh/privacy/
 
 **Effective date: 2026-12-10**
 
-*Updated 2026-12-10: added the Android waitlist on our website (1.11).*
+*Updated 2026-12-10: added the Android waitlist (1.11) and the allergen check (1.12) on our website.*
 
-Pawlaris ("the App") is developed and operated by Sentira Labs ("we", "us"), which is the data controller responsible for your data. Our contact details are in section 8. This policy explains what data we process when you use the App or join the Android waitlist on our website, why, on what legal basis, who helps us process it, and how you can control it.
+Pawlaris ("the App") is developed and operated by Sentira Labs ("we", "us"), which is the data controller responsible for your data. Our contact details are in section 8. This policy explains what data we process when you use the App, or use the allergen check or join the Android waitlist on our website, why, on what legal basis, who helps us process it, and how you can control it.
 
 ## Summary
 
@@ -114,12 +114,20 @@ If you use our website and choose to join the Android waitlist, we collect:
 
 - your email address (required);
 - which phone you use (Android, iPhone or both);
-- optional survey answers: the kind of pet you have, whether the allergen check helped, and which features you want most;
-- technical details of how you reached the form, such as which page you came from and whether your check found an allergen. These are not linked to your identity beyond the waitlist entry.
+- optional survey answers: the kind of pet you have, whether the allergen check helped, and which features you want most.
 
 We use this information only to email you once when Pawlaris is available on Android, and to understand which features Android users need. We do not send advertising, we do not sell or share your email, and we do not link it to the App identifier described in 1.3–1.6.
 
 The form is hosted by Tally, which stores responses under its own privacy and data-protection terms (see section 3). The notification email is sent directly from pawlaris@sentiralabs.app. Joining the waitlist is optional and has no effect on using the website's allergen check.
+
+### 1.12 Allergen check (website)
+
+Our website (pawlaris.sentiralabs.app/check/) lets you check a pet food for allergens without the App. No account is needed.
+
+- **What is sent.** When you search, your search text is sent to our server to find matching products. When you pick a product, the pet type (cat or dog), that product's ingredient list and the allergens you selected are sent to our server, which checks them with fixed rules and sends back the result.
+- **What is kept.** We do not store these checks or link them to you. Search text is part of the request address, so it may appear in the automatic technical logs described in 1.9; we do not use it for anything else.
+- **Your choices stay in your browser.** The pet type and allergens you pick are saved only in your browser's local storage, so you don't have to pick them again. You can remove them by clearing this site's data in your browser.
+- **No trackers.** The website uses no analytics, advertising or tracking tools.
 
 ## 2. How we use data and our legal bases
 
@@ -132,8 +140,9 @@ If you are in the European Economic Area or the United Kingdom, we rely on the f
 | Daily photo scan limit | App identifier, today's and yesterday's scan counts | Legitimate interests (Art. 6(1)(f)): keeping the service available for all users and preventing overload and abuse |
 | PawPoints (awarding and redeeming points) | App identifier, PawPoints records (1.6), subscription transactions when you redeem | Performance of a contract (Art. 6(1)(b)): providing the points programme |
 | Maintaining the product and ingredient database and improving scoring | Product data, anonymous scan records | Legitimate interests (Art. 6(1)(f)): improving accuracy. These records do not identify you |
+| Website allergen check (1.12) | Search text, pet type, product ingredient list, selected allergens | Legitimate interests (Art. 6(1)(f)): providing the check you ask for, without an account |
 | Operating the server, fixing errors and preventing abuse | Server logs, including IP address | Legitimate interests (Art. 6(1)(f)): security and reliability of the service |
-| Sending the Android launch notification; understanding Android users' needs | Email, phone type, optional survey answers, referral details (1.11) | Consent (Art. 6(1)(a)), given with the checkbox on the waitlist form; you can withdraw it at any time |
+| Sending the Android launch notification; understanding Android users' needs | Email, phone type, optional survey answers (1.11) | Consent (Art. 6(1)(a)), given with the checkbox on the waitlist form; you can withdraw it at any time |
 
 We **do not sell** your data and **do not use it for advertising**. We do not make decisions about you based solely on automated processing that have legal or similarly significant effects. The scores describe pet food, not you.
 
@@ -165,6 +174,7 @@ Apart from the above, and where required by law or needed to protect the safety 
 - Product data and anonymous scan records: kept while the service operates. Because they contain no identifiers, we cannot locate or delete a particular user's records.
 - Encrypted database backups: kept for 30 days, so data deleted from the live database is gone from backups within 30 days.
 - On-device data: kept on your device until you delete the App.
+- Website allergen checks: not stored. Choices saved in your browser stay there until you clear the site's data.
 - Android waitlist: kept until we send the Android launch notification, then deleted within 30 days. If we decide not to release an Android version, we delete the list within 30 days of that decision.
 
 The automatic deletions above run as our server handles requests. If the service sees very little use, some records may be kept a little longer than stated, until the next clean-up runs.

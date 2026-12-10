@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check pet food for allergens · Pawlaris</title>
+<meta name="description" content="Pick your cat or dog's allergens and search a pet food. Pawlaris shows allergen matches and flagged ingredients. Free, no sign-up.">
+<meta property="og:title" content="Check pet food for allergens · Pawlaris">
+<meta property="og:description" content="Pick your cat or dog's allergens and search a pet food. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pawlaris.sentiralabs.app/assets/brandmark.png">
+<meta name="apple-itunes-app" content="app-id=6791094403">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/assets/brandmark.png">
+<link rel="canonical" href="https://pawlaris.sentiralabs.app/check/">
+<link rel="alternate" hreflang="en" href="https://pawlaris.sentiralabs.app/check/">
+<link rel="alternate" hreflang="zh-Hant" href="https://pawlaris.sentiralabs.app/zh/check/">
+<link rel="alternate" hreflang="x-default" href="https://pawlaris.sentiralabs.app/check/">
+<link rel="stylesheet" href="/assets/check.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/"><img src="/assets/brandmark.png" alt=""><span>Pawlaris</span></a>
+<a class="lang" href="/zh/check/" lang="zh-Hant">繁體中文</a>
+</header>
+
+<main>
+<h1>Check pet food for allergens</h1>
+<p class="lede">Pick your pet's allergens, then search a food. We show allergen matches and ingredients to avoid. Free, no sign-up.</p>
+<p class="nojs">This page needs JavaScript turned on.</p>
+
+<section class="panel" aria-labelledby="pet-h">
+<h2 id="pet-h"><span class="step">1</span>Your pet</h2>
+<div class="pets" role="group" aria-labelledby="pet-h">
+<button type="button" data-pet="cat" aria-pressed="true">Cat</button>
+<button type="button" data-pet="dog" aria-pressed="false">Dog</button>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="allergen-h">
+<h2 id="allergen-h"><span class="step">2</span>Allergens to watch for</h2>
+<div id="allergen-list" class="chips" role="group" aria-labelledby="allergen-h"></div>
+<p id="allergen-limit" class="hint" aria-live="polite"></p>
+<p class="note">Saved only in this browser.</p>
+</section>
+
+<section class="panel" aria-labelledby="search-h">
+<h2 id="search-h"><span class="step">3</span>Find the food</h2>
+<form id="search-form" class="search" role="search" autocomplete="off" action="javascript:void(0)">
+<label for="q" class="visually-hidden" style="position:absolute;left:-9999px">Product or brand name</label>
+<input id="q" type="search" placeholder="Product or brand name" maxlength="100" enterkeyhint="search" autocapitalize="off" spellcheck="false">
+<button id="search-btn" class="btn" type="submit" disabled>Search</button>
+</form>
+<p class="note">Only products someone has scanned in the Pawlaris app can be found here.</p>
+</section>
+
+<div id="output" aria-live="polite"></div>
+
+<section class="cta" id="cta-block" hidden>
+<div class="cta-ios">
+<p class="cta-block-label">Get the full check on iPhone</p>
+<p>Scan any label, see the score, nutrition and every reason.</p>
+<a data-appstore href="https://apps.apple.com/app/pawlaris-pet-food-scanner/id6791094403" style="display:inline-flex;border-radius:10px"><img src="/assets/appstore-badge-black-en.svg" width="162" height="54" alt="Download on the App Store" style="display:block"></a>
+</div>
+<div class="cta-android">
+<p class="cta-block-label">Android version coming</p>
+<p data-waitlist-desc>Leave your email and we'll tell you when it launches. Nothing else.</p>
+<a class="btn" data-waitlist href="#" target="_blank" rel="noopener">Notify me on Android</a>
+</div>
+</section>
+</main>
+
+<section class="cta cta-bottom" aria-label="Get Pawlaris" style="margin-top:24px">
+<div class="cta-ios">
+<p class="cta-block-label">Get the full check on iPhone</p>
+<p>Scan any label, see the score, nutrition and every reason.</p>
+<a data-appstore href="https://apps.apple.com/app/pawlaris-pet-food-scanner/id6791094403" style="display:inline-flex;border-radius:10px"><img src="/assets/appstore-badge-black-en.svg" width="162" height="54" alt="Download on the App Store" style="display:block"></a>
+</div>
+<div class="cta-android">
+<p class="cta-block-label">Android version coming</p>
+<p data-waitlist-desc>Leave your email and we'll tell you when it launches. Nothing else.</p>
+<a class="btn" data-waitlist href="#" target="_blank" rel="noopener">Notify me on Android</a>
+</div>
+</section>
+</div>
+
+<footer>
+<div class="wrap">
+<p>Pawlaris provides educational pet nutrition information only. It does not provide veterinary diagnoses, prescriptions, or guarantees of food safety. A food without allergen matches here is not confirmed safe for your pet. Always consult your veterinarian about your pet's dietary and health needs.</p>
+<nav aria-label="Footer">
+<a href="/">Home</a>
+<a href="/privacy/">Privacy Policy</a>
+<a href="/support/">Support</a>
+<a href="mailto:pawlaris@sentiralabs.app">pawlaris@sentiralabs.app</a>
+</nav>
+<p>© 2026 <a href="https://www.sentiralabs.app/" style="color:inherit">Sentira Labs</a></p>
+</div>
+</footer>
+<script src="/assets/check.js"></script>
+</body>
+</html>
