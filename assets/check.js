@@ -13,11 +13,11 @@
   "use strict";
 
   // ===== Owner-configurable constants =======================================
-  // PLACEHOLDER: replace with the Google Form link for the Android waitlist.
+  // Android waitlist form (Tally).
   // While it still contains "REPLACE_ME", the waitlist button is hidden and an email fallback is shown.
-  var WAITLIST_URL = "https://forms.gle/REPLACE_ME";
-  // PLACEHOLDER: App Store Connect provider token (App Analytics → Campaigns → Generate a Campaign Link).
-  // While it is empty, the plain App Store link (no campaign attribution) is used.
+  var WAITLIST_URL = "https://tally.so/r/OQz6vK";
+  // App Store Connect campaign link (App Analytics → Campaigns): provider token + campaign name.
+  // If APP_STORE_PT is emptied, the plain App Store link (no campaign attribution) is used.
   var APP_STORE_PT = "128935554";
   var APP_STORE_CT = "AndroidDiscovery";
   // ==========================================================================
