@@ -12,7 +12,7 @@ alt_zh: /zh/privacy/
 
 **Effective date: 2026-12-28**
 
-*Updated 2026-12-28: added anonymous in-app feedback (feature requests and the exit survey, 1.13).*
+*Updated 2026-12-28: added anonymous in-app feedback (feature requests and the exit survey, 1.13), updated website allergen check (1.12), and added statistics for product searches with no result (1.14).*
 
 *Updated 2026-12-10: added the Android waitlist (1.11) and the allergen check (1.12) on our website.*
 
@@ -130,7 +130,7 @@ The form is hosted by Tally, which stores responses under its own privacy and da
 Our website (pawlaris.sentiralabs.app/check/) lets you check a pet food for allergens without the App. No account is needed.
 
 - **What is sent.** When you search, your search text is sent to our server to find matching products. When you pick a product, the pet type (cat or dog), that product's ingredient list and the allergens you selected are sent to our server, which checks them with fixed rules and sends back the result.
-- **What is kept.** We do not store these checks or link them to you. Search text is part of the request address, so it may appear in the automatic technical logs described in 1.9; we do not use it for anything else.
+- **What is kept.** We do not store your allergen checks or link them to you. If a search finds no product, we keep the de-identified search text as described in 1.14. Search text is part of the request address, so it may also appear in the automatic technical logs described in 1.9.
 - **Your choices stay in your browser.** The pet type and allergens you pick are saved only in your browser's local storage, so you don't have to pick them again. You can remove them by clearing this site's data in your browser.
 - **No trackers.** The website uses no analytics, advertising or tracking tools.
 
@@ -144,6 +144,10 @@ You can choose to send a feature request or fill in an exit survey from the App'
 - **Contact details are removed automatically.** Before saving, our server replaces email addresses, phone numbers, links, social media handles and long strings of digits in your text with placeholders. The original text is never stored or written to our server logs. This automatic removal cannot recognise names or addresses, so please don't include personal details in your feedback.
 - **Retention and deletion.** Feedback is kept for 12 months and then deleted (section 4). Because we cannot tell who sent it, we cannot withdraw or delete an individual piece of feedback on request after it is sent (section 5).
 - We use feedback only to understand which features people want and why they leave, and to improve the App. We do not reply to it, and we never use it to identify or contact you.
+
+### 1.14 Product searches with no result (App and website)
+
+When a search finds nothing, we keep the search text, the date (day only), whether it came from the App or the website, and a count, to decide which products to add first. This record contains no account, download identifier, device information or IP address. We automatically try to detect and discard searches that appear to contain an email address, phone number, link, social media handle or long string of digits. This cannot catch every case and cannot recognise names, so please do not enter personal details in a search.
 
 ## 2. How we use data and our legal bases
 
@@ -160,6 +164,7 @@ If you are in the European Economic Area or the United Kingdom, we rely on the f
 | Operating the server, fixing errors and preventing abuse | Server logs, including IP address | Legitimate interests (Art. 6(1)(f)): security and reliability of the service |
 | Sending the Android launch notification; understanding Android users' needs | Email, phone type, optional survey answers (1.11) | Consent (Art. 6(1)(a)), given with the checkbox on the waitlist form; you can withdraw it at any time |
 | In-app feedback: understanding which features people want and why they leave, and improving the App | Feedback type, optional text (with emails, phone numbers and links removed), exit-survey answers, usage range, entry point, App version, language, major iOS version, date (1.13) | Consent (Art. 6(1)(a)), given with the consent box before sending; you can always choose not to send |
+| Product searches with no result (1.14) | De-identified search text, date (day only), App or website, count | Legitimate interests (Art. 6(1)(f)): improving product coverage |
 
 We **do not sell** your data and **do not use it for advertising**. We do not make decisions about you based solely on automated processing that have legal or similarly significant effects. The scores describe pet food, not you.
 
@@ -171,7 +176,7 @@ The following providers process data on our behalf, only on our instructions and
 |---|---|---|
 | Google Cloud (Cloud Run, Cloud Vision) | Hosting our server; photo text recognition | Photos, request content, server logs |
 | Anthropic (Claude API) | Structuring recognised text; reading the photo directly when OCR fails; writing suggestions | Photos or recognised text, pet information (including health conditions) |
-| Supabase | Database | Product data, anonymous scan records, app identifiers and usage counts, PawPoints records, in-app feedback (1.13) |
+| Supabase | Database | Product data, anonymous scan records, app identifiers and usage counts, PawPoints records, in-app feedback (1.13), product searches with no result (1.14) |
 | Tally | Hosting the Android waitlist form and storing responses | Email, waitlist answers (1.11) |
 
 Our server runs in Google Cloud's Taiwan region. These providers' servers may be located outside your country or region (for example in the United States or Asia), so data may be transferred across borders.
@@ -191,9 +196,10 @@ Apart from the above, and where required by law or needed to protect the safety 
 - Product data and anonymous scan records: kept while the service operates. Because they contain no identifiers, we cannot locate or delete a particular user's records.
 - Encrypted database backups: kept for 30 days, so data deleted from the live database is gone from backups within 30 days.
 - On-device data: kept on your device until you delete the App.
-- Website allergen checks: not stored. Choices saved in your browser stay there until you clear the site's data.
+- Website allergen checks: allergen check content is not stored; searches with no result are kept as described in 1.14. Choices saved in your browser stay there until you clear the site's data.
 - Android waitlist: kept until we send the Android launch notification, then deleted within 30 days. If we decide not to release an Android version, we delete the list within 30 days of that decision.
 - In-app feedback: kept for 12 months, then deleted.
+- Product searches with no result (1.14): 90 days; expired records are deleted at the next write, so slightly later when usage is low. Encrypted backups are kept for up to 30 more days.
 
 The automatic deletions above run as our server handles requests. If the service sees very little use, some records may be kept a little longer than stated, until the next clean-up runs.
 
