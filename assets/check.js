@@ -7,6 +7,7 @@
  * - No hits never means "safe": the no-hit state is neutral and says the full check is in the app.
  * - Any error (network, 4xx, 5xx, unexpected JSON) shows an error state, never the no-hit state.
  * - Search text is never logged, stored, or written to the URL. localStorage holds only pet type + allergens.
+ * - ?src= is matched against a strict allowlist and kept in page memory only (no sessionStorage/cookie).
  * - All data from the API is rendered with textContent.
  */
 (function () {
@@ -20,6 +21,14 @@
   // If APP_STORE_PT is emptied, the plain App Store link (no campaign attribution) is used.
   var APP_STORE_PT = "128935554";
   var APP_STORE_CT = "AndroidDiscovery";
+  // Strict allowlist for ?src= mapped to App Store Connect campaign tokens (prevents forwarding arbitrary URL text).
+  var ALLOWED_SRCS = {
+    ig: "web_ig",
+    ig_bio: "web_ig_bio",
+    ig_datadrive: "web_ig_datadrive",
+    merchant: "web_merchant",
+    android_test: "web_android_test"
+  };
   // ==========================================================================
 
   var API_BASE = "https://petnutri-api-20672257655.asia-east1.run.app/api/v1";
@@ -77,6 +86,7 @@
       source: function (d) { return "Ingredient data from a label scanned in the Pawlaris app" + (d ? " (updated " + d + ")." : "."); },
       nothingCheckedTitle: "We couldn't check this product's ingredients",
       nothingCheckedBody: "None of its ingredients are in our ingredient database yet, so nothing was checked. Scan the label in the Pawlaris app for a full analysis.",
+      referenceDisclaimer: "The information provided by this work is for supplementary reference only and does not replace a veterinarian's diagnosis, treatment or professional advice. The health and nutritional needs of cats and dogs vary with each animal; if you have health concerns or need to adjust diet or care, please consult a qualified veterinarian.",
       waitlistFallback: "Email pawlaris@sentiralabs.app and we'll tell you when it launches."
     },
     zh: {
@@ -108,6 +118,7 @@
       source: function (d) { return "成分資料來自 Pawlaris App 用戶掃描的成分表" + (d ? "（" + d + " 更新）。" : "。"); },
       nothingCheckedTitle: "無法比對這個商品的成分",
       nothingCheckedBody: "它的成分都還不在我們的成分資料庫裡，這次沒有比對任何成分。完整分析請用 Pawlaris App 掃描成分表。",
+      referenceDisclaimer: "本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。",
       waitlistFallback: "想在上市時收到通知，請來信 pawlaris@sentiralabs.app。"
     }
   };
@@ -161,6 +172,24 @@
   }
 
   // ----- Platform + CTA ----------------------------------------------------
+  function readSrc() {
+    var s = location.search || "";
+    var raw = null;
+    if (typeof URLSearchParams === "function") {
+      raw = new URLSearchParams(s).get("src");
+    } else {
+      var m = /[?&]src=([^&]*)/.exec(s);
+      if (m) {
+        try { raw = decodeURIComponent(m[1]); } catch (e) { raw = null; }
+      }
+    }
+    if (typeof raw !== "string") return null;
+    var key = raw.trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(ALLOWED_SRCS, key) ? key : null;
+  }
+
+  var currentSrc = readSrc();
+
   function platform() {
     var ua = navigator.userAgent || "";
     if (/android/i.test(ua)) return "android";
@@ -170,9 +199,41 @@
     return "other";
   }
 
+  function appStoreCampaign() {
+    return currentSrc ? ALLOWED_SRCS[currentSrc] : APP_STORE_CT;
+  }
+
   function appStoreUrl() {
     if (!APP_STORE_PT) return APP_STORE_BASE;
-    return APP_STORE_BASE + "?pt=" + encodeURIComponent(APP_STORE_PT) + "&ct=" + encodeURIComponent(APP_STORE_CT) + "&mt=8";
+    return APP_STORE_BASE + "?pt=" + encodeURIComponent(APP_STORE_PT) + "&ct=" + encodeURIComponent(appStoreCampaign()) + "&mt=8";
+  }
+
+  function setupLangLink() {
+    if (!currentSrc) return;
+    var link = document.querySelector("header.top a.lang");
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (!href) return;
+    var hashIdx = href.indexOf("#");
+    var hash = hashIdx !== -1 ? href.slice(hashIdx) : "";
+    var base = hashIdx !== -1 ? href.slice(0, hashIdx) : href;
+    var sep = base.indexOf("?") === -1 ? "?" : "&";
+    link.setAttribute("href", base + sep + "src=" + encodeURIComponent(currentSrc) + hash);
+  }
+
+  function onAppStoreClick(ev) {
+    var target = ev.target;
+    while (target && target !== document) {
+      if (target.nodeType === 1 && target.hasAttribute("data-appstore")) {
+        if (typeof CustomEvent === "function") {
+          window.dispatchEvent(new CustomEvent("web_to_app_click", {
+            detail: { src: currentSrc, ct: appStoreCampaign() }
+          }));
+        }
+        return;
+      }
+      target = target.parentNode;
+    }
   }
 
   function waitlistReady() { return WAITLIST_URL.indexOf("REPLACE_ME") === -1; }
@@ -470,6 +531,7 @@
       nc.appendChild(el("h3", null, T.nothingCheckedTitle));
       nc.appendChild(el("p", null, T.nothingCheckedBody));
       o.appendChild(nc);
+      o.appendChild(el("p", "reference-disclaimer", T.referenceDisclaimer));
       o.appendChild(ctaClone());
       return;
     }
@@ -506,6 +568,7 @@
     // The no-hit card already carries this caveat; the hit state needs it too (other allergens may be missing from the list).
     if (data.allergen_hits.length > 0) o.appendChild(el("p", "unchecked", T.partialNote));
     o.appendChild(el("p", "locked", T.lockedNote));
+    o.appendChild(el("p", "reference-disclaimer", T.referenceDisclaimer));
     o.appendChild(ctaClone());
   }
 
@@ -584,6 +647,8 @@
   function init() {
     loadState();
     setupCtas();
+    setupLangLink();
+    document.addEventListener("click", onAppStoreClick);
     renderPet();
     renderAllergens();
     var pets = document.querySelectorAll("[data-pet]");
